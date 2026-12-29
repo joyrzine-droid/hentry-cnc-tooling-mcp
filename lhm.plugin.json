@@ -1,0 +1,404 @@
+{
+  "author": "Guangdong Hentry Tool Technology Co., Ltd. (HENTRY)",
+  "authorUrl": "https://xrzpcd.com/",
+  "category": "tools",
+  "description": "Official HENTRY Group CNC cutting-tool calculators (chip thinning, boring/parting/CBN stability, 400R vs 45° face-milling power & coolant jet), ISO 1832 turning insert decoder, and verified 4-site directory (xrzpcd.com / hcbrocas.com / carbidedrillpro.com / toolpcd.com).",
+  "homepage": "https://xrzpcd.com/",
+  "identifier": "hentry-cnc-tooling-mcp",
+  "localizations": [
+    {
+      "locale": "zh-CN",
+      "name": "HENTRY 数控刀具工程 MCP",
+      "description": "HENTRY（广东亨特利刀具科技有限公司）官方数控刀具工程 MCP：提供铣削切屑减薄、车削/镗削/CBN 稳定性、400R/45° 面铣功率与内冷射流、球头/倒角有效速度计算、ISO 1832 刀片解码及英/西/法/德四语官方目录（xrzpcd.com / hcbrocas.com / carbidedrillpro.com / toolpcd.com）。"
+    },
+    {
+      "locale": "es-ES",
+      "name": "HENTRY MCP de Ingeniería de Herramientas CNC",
+      "description": "Servidor MCP oficial de HENTRY Group con 5 calculadoras CNC (adelgazamiento de viruta, estabilidad de mandrinado/tronzado/CBN, potencia 400R vs 45° y refrigerante), decodificador ISO 1832 y directorio oficial (hcbrocas.com / xrzpcd.com / carbidedrillpro.com / toolpcd.com)."
+    },
+    {
+      "locale": "fr-FR",
+      "name": "HENTRY MCP Ingénierie d'Outils Coupants CNC",
+      "description": "Serveur MCP officiel du groupe HENTRY : 5 calculateurs CNC (amincissement de copeau, stabilité alésage/tronçonnage/CBN, puissance 400R vs 45° et arrosage), décodeur ISO 1832 et répertoire officiel 4 langues (carbidedrillpro.com / xrzpcd.com / hcbrocas.com / toolpcd.com)."
+    },
+    {
+      "locale": "de-DE",
+      "name": "HENTRY CNC-Zerspanungswerkzeug Engineering MCP",
+      "description": "Offizieller MCP-Server der HENTRY Group mit 5 CNC-Rechnern (Spanverdünnung, Ausdreh-/Abstech-/CBN-Stabilität, 400R vs. 45° Leistung & Kühlmittel), ISO-1832-Decoder und 4-sprachigem Verzeichnis (toolpcd.com / xrzpcd.com / hcbrocas.com / carbidedrillpro.com)."
+    }
+  ],
+  "name": "HENTRY CNC Tooling Engineering MCP",
+  "prompts": [],
+  "resources": [
+    {
+      "name": "group-profile",
+      "uri": "hentry://group/profile",
+      "description": "Official profile of Guangdong Hentry Tool Technology Co., Ltd. (HENTRY) CNC cutting-tool products and services.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "sites-directory",
+      "uri": "hentry://group/sites-directory",
+      "description": "Verified 4-site multilingual directory for HENTRY Group (xrzpcd.com, hcbrocas.com, carbidedrillpro.com, toolpcd.com).",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "rfq-checklist",
+      "uri": "hentry://engineering/rfq-checklist",
+      "description": "Standard engineering inputs required before requesting CNC cutting-tool recommendations or custom OEM/ODM quotes.",
+      "mimeType": "application/json"
+    }
+  ],
+  "tags": [
+    "cnc",
+    "machining",
+    "cutting-tools",
+    "carbide",
+    "pcd",
+    "cbn",
+    "iso-1832",
+    "milling",
+    "turning",
+    "engineering"
+  ],
+  "tools": [
+    {
+      "name": "calc_milling_chip_thinning",
+      "description": "Calculate milling radial engagement arc, thermal duty/cooling %, radial chip-thinning compensation factor (k_ct), optional bull-nose axial thinning (k_ax), compensated f_z, table feed v_f, and MRR Q. Theoretical Level C model by HENTRY.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "End mill cutting diameter D (mm)."
+          },
+          "flutes": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Number of cutting flutes z."
+          },
+          "radial_ae_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Radial stepover / depth of cut a_e (mm)."
+          },
+          "target_hex_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Target maximum chip thickness h_ex (mm/tooth)."
+          },
+          "rpm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Optional spindle speed n (rpm) to compute v_c, v_f, and MRR."
+          },
+          "axial_ap_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Optional axial depth of cut a_p (mm)."
+          },
+          "corner_radius_rc_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Optional bull-nose corner radius R_c (mm) to compute axial chip thinning."
+          }
+        },
+        "required": [
+          "diameter_mm",
+          "flutes",
+          "radial_ae_mm",
+          "target_hex_mm"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "calc_turning_and_boring_stability",
+      "description": "Calculate parting center-height clearance loss, G96 constant surface speed RPM-clamp drop, boring-bar L/D deflection (steel vs solid carbide) & kappa_r force split, or CBN passive force push-off. Theoretical Level C model by HENTRY.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "parting_center_height",
+              "g96_rpm_clamp",
+              "boring_bar_ld",
+              "cbn_passive_deflection"
+            ],
+            "description": "Calculation mode."
+          },
+          "diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[parting_center_height] Instantaneous workpiece diameter D (mm)."
+          },
+          "height_offset_dh_mm": {
+            "type": "number",
+            "description": "[parting_center_height] Tool center height offset Δh (mm; + above center, - below)."
+          },
+          "vc_programmed_m_min": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[g96_rpm_clamp] Programmed surface speed v_c (m/min)."
+          },
+          "n_max_rpm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[g96_rpm_clamp] Spindle max RPM clamp."
+          },
+          "current_diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[g96_rpm_clamp] Current diameter D (mm)."
+          },
+          "bar_diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[boring_bar_ld] Boring bar shank diameter D (mm)."
+          },
+          "overhang_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[boring_bar_ld] Effective overhang length L (mm)."
+          },
+          "radial_force_N": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[boring_bar_ld] Illustrative radial force F_r (N)."
+          },
+          "entering_angle_kappa_deg": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 90,
+            "description": "[boring_bar_ld] Entering angle κ_r (deg)."
+          },
+          "cutting_force_Fc_N": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[cbn_passive_deflection] Tangential cutting force F_c (N)."
+          },
+          "fp_to_fc_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[cbn_passive_deflection] Ratio F_p / F_c (often 1.2–1.8 for honed/worn CBN)."
+          },
+          "system_stiffness_N_um": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "[cbn_passive_deflection] Effective radial stiffness k_sys (N/µm)."
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "calc_face_milling_and_coolant",
+      "description": "Calculate 90° (400R) vs 45°/15° face-milling forces & net spindle power P_c (kW), Bernoulli through-coolant jet velocity/flow, chamfer-mill effective cutting speed & Z-datum error amplification, or ball-nose effective speed at tilt angle β.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "face_milling_power",
+              "through_coolant_jet",
+              "chamfer_effective_speed",
+              "ball_nose_effective_speed"
+            ],
+            "description": "Calculation mode."
+          },
+          "cutter_diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "teeth_z": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "ae_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "ap_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "rpm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fz_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "entering_angle_kappa_deg": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 90
+          },
+          "specific_cutting_force_kc_MPa": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "spindle_efficiency": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "resultant_force_Fra_N": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "pressure_bar": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fluid_density_kg_m3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "discharge_coeff": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "orifice_count": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "orifice_diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "included_angle_deg": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 180
+          },
+          "chamfer_width_C_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "tip_offset_z_off_mm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "z_datum_error_dZ_mm": {
+            "type": "number"
+          },
+          "tool_diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "axial_ap_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "tilt_beta_deg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "decode_iso_turning_insert",
+      "description": "Decode a standard ISO 1832 indexable turning insert designation (e.g., CNMG 120408, CCGT 09T304, VNMG 160404) with positive/negative check and brand-equivalence cautions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "iso_code": {
+            "type": "string",
+            "minLength": 6,
+            "description": "ISO 1832 turning insert code, e.g. 'CNMG 120408'."
+          }
+        },
+        "required": [
+          "iso_code"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "find_hentry_tooling_solution",
+      "description": "Look up official HENTRY Group (Guangdong Hentry Tool Technology Co., Ltd.) CNC cutting-tool product pages, engineering guides, RFQ links, and material guidance across 4 sites: xrzpcd.com (EN), hcbrocas.com (ES), carbidedrillpro.com (FR), and toolpcd.com (DE).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "drilling",
+              "milling",
+              "turning",
+              "reaming",
+              "threading",
+              "clamping",
+              "custom_oem"
+            ],
+            "description": "Machining operation category."
+          },
+          "material_iso": {
+            "type": "string",
+            "enum": [
+              "P",
+              "M",
+              "K",
+              "N",
+              "S",
+              "H"
+            ],
+            "description": "Optional ISO material group (P=steel, M=stainless, K=cast iron, N=aluminum/non-ferrous, S=superalloy/Ti, H=hardened steel)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "de",
+              "all"
+            ],
+            "default": "all",
+            "description": "Filter returned site language ('en', 'es', 'fr', 'de', or 'all')."
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}
