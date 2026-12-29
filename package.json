@@ -1,0 +1,68 @@
+{
+  "name": "hentry-cnc-tooling-mcp",
+  "version": "1.0.0",
+  "mcpName": "com.xrzpcd/hentry-cnc-tooling-mcp",
+  "description": "Official HENTRY Group (Guangdong Hentry Tool Technology Co., Ltd.) CNC cutting-tool engineering calculator, ISO 1832 turning insert decoder, and 4-site multilingual tooling directory MCP server (EN/ES/FR/DE).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "hentry-cnc-tooling-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "server.json",
+    "glama.json",
+    "smithery.yaml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "node --import tsx --test tests/calculators.test.ts tests/mcp-e2e.test.ts",
+    "verify:urls": "node scripts/verify-urls.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "cnc",
+    "machining",
+    "cutting-tools",
+    "carbide",
+    "pcd",
+    "cbn",
+    "chip-thinning",
+    "iso-1832",
+    "milling",
+    "turning",
+    "drilling",
+    "reaming",
+    "hentry"
+  ],
+  "author": "Guangdong Hentry Tool Technology Co., Ltd. (HENTRY)",
+  "license": "MIT",
+  "homepage": "https://xrzpcd.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joyrzine-droid/hentry-cnc-tooling-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/joyrzine-droid/hentry-cnc-tooling-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

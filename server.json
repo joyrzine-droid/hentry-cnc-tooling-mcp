@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.xrzpcd/hentry-cnc-tooling-mcp",
+  "title": "HENTRY CNC Tooling Engineering MCP",
+  "description": "CNC cutting-tool calculators (chip thinning, boring/parting stability, 400R vs 45° power, coolant jet, ball/chamfer effective speed), ISO 1832 turning insert decoder, and HENTRY Group 4-site directory (EN/ES/FR/DE).",
+  "version": "1.0.0",
+  "websiteUrl": "https://xrzpcd.com/",
+  "repository": {
+    "url": "https://github.com/joyrzine-droid/hentry-cnc-tooling-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "hentry-cnc-tooling-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
