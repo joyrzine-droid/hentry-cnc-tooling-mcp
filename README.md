@@ -1,5 +1,7 @@
 # HENTRY CNC Tooling Engineering MCP Server
 
+[![HENTRY CNC Tooling Engineering MCP server](https://glama.ai/mcp/servers/joyrzine-droid/hentry-cnc-tooling-mcp/badges/score.svg)](https://glama.ai/mcp/servers/joyrzine-droid/hentry-cnc-tooling-mcp)
+
 [中文说明 (README.zh-CN.md)](./README.zh-CN.md)
 
 Official Model Context Protocol (MCP) server by **HENTRY — Guangdong Hentry Tool Technology Co., Ltd.**, providing deterministic CNC cutting-tool engineering calculators, an ISO 1832 turning insert decoder, and a verified multilingual tooling directory covering all **4 official HENTRY Group websites**:
@@ -20,6 +22,15 @@ Official Model Context Protocol (MCP) server by **HENTRY — Guangdong Hentry To
 - Solid carbide end mills (HPC/trochoidal, 1/2/3-flute aluminum, ball-nose, toric/bull-nose, long-neck, chamfer, 400R face mills)
 - Turning systems (Swiss-type, boring bars, grooving/parting, external holders)
 - Precision reamers, thread mills, taps, tool holders, and drawing-based OEM/ODM custom cutting tools
+
+---
+
+## Try on Glama
+
+Visit the [HENTRY CNC Tooling Engineering MCP listing on Glama](https://glama.ai/mcp/servers/joyrzine-droid/hentry-cnc-tooling-mcp) to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
